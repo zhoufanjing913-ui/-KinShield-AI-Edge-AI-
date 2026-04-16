@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智禦未來 KinShield AI | 全域家庭防詐聯防網</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f2ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #0a0a0f;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: #e0e0e0;
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(0, 242, 255, 0.15) 0%, rgba(188, 19, 254, 0.1) 50%, transparent 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .text-neon-cyan { color: var(--neon-cyan); }
+        .border-neon-cyan { border-color: var(--neon-cyan); }
+        .bg-neon-cyan { background-color: var(--neon-cyan); }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            animation: scan 3s infinite linear;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 px-6 py-4 bg-opacity-90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 border-2 border-neon-cyan rounded-full flex items-center justify-center">
+                    <div class="w-4 h-4 bg-neon-cyan rounded-full animate-pulse"></div>
+                </div>
+                <span class="text-xl font-bold tracking-widest text-white">KINSHIELD AI</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="nav-link">首頁</a>
+                <a href="#pains" class="nav-link">痛點分析</a>
+                <a href="#tech" class="nav-link">核心技術</a>
+                <a href="#family" class="nav-link">聯防機制</a>
+                <a href="#advantage" class="nav-link">競爭優勢</a>
+            </div>
+            <button class="bg-transparent border border-neon-cyan text-neon-cyan px-6 py-2 rounded-full hover:bg-neon-cyan hover:text-black transition-all">
+                立即守護
+            </button>
+        </div>
+    </nav>
+
+    <!-- 英雄區 -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="hero-gradient absolute inset-0"></div>
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-neon-cyan font-mono mb-4 tracking-widest">PROJECT KINSHIELD AI</h2>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                    智禦未來<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Edge AI 全域家庭防詐</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-8 max-w-lg leading-relaxed">
+                    從「個人過濾」到「全家聯防」，打造高齡社會的數位保全。在 Deepfake 進化的時代，為家人建立最強防線。
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#tech" class="bg-neon-cyan text-black font-bold px-8 py-4 rounded-lg hover:brightness-110 shadow-lg shadow-cyan-500/20">查看方案</a>
+                    <button class="bg-white/5 border border-white/20 text-white px-8 py-4 rounded-lg hover:bg-white/10">觀看展示視頻</button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="relative rounded-2xl overflow-hidden border border-white/10 group">
+                    <div class="scan-line"></div>
+                    <img src="https://images.unsplash.com/photo-1633412802994-5c058f151b66?auto=format&fit=crop&q=80&w=800" alt="Deepfake Detection" class="w-full opacity-60 grayscale group-hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center p-6 border-2 border-red-500 bg-red-500/20 backdrop-blur-sm rounded-lg animate-pulse">
+                            <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-2"></i>
+                            <div class="font-mono text-red-500 font-bold">DEEPFAKE SIGNAL DETECTED</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 裝飾小框 -->
+                <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-xl border-l-4 border-neon-cyan">
+                    <div class="text-xs text-gray-500 font-mono">ENCRYPTION PROTOCOL</div>
+                    <div class="text-neon-cyan font-bold">100% LOCAL PROCESSING</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 痛點分析 -->
+    <section id="pains" class="py-24 bg-black/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">消失的防線：傳統工具已然失效</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="text-neon-purple text-4xl mb-6"><i class="fas fa-mask"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-4">AI 詐騙進化</h3>
+                    <p class="text-gray-400">Deepfake 假冒親友影像與聲音，視訊畫面與真人無異，傳統肉眼極難辨識。</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="text-neon-cyan text-4xl mb-6"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-4">靜態名單侷限</h3>
+                    <p class="text-gray-400">現有工具依賴黑名單，無法應對「即時偽造」的熟人詐騙，形成防護真空。</p>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="text-red-400 text-4xl mb-6"><i class="fas fa-user-clock"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-4">商議真空</h3>
+                    <p class="text-gray-400">長輩受騙時處於孤立無援狀態，缺乏即時通知家人的機制，導致損失無法挽回。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心技術 -->
+    <section id="tech" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-white mb-8">
+                        三位一體：<br>住在家裡的「數位保全」
+                    </h2>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-cyan-500/10 p-3 rounded-lg"><i class="fas fa-eye text-neon-cyan"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg mb-1">視覺 AI - Deepfake 識別</h4>
+                                <p class="text-gray-400">本地端偵測不自然的影像邊緣與生理破綻（如眨眼異常、影像偽影）。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-500/10 p-3 rounded-lg"><i class="fas fa-microphone text-neon-purple"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg mb-1">聽覺 AI - 語音關鍵字</h4>
+                                <p class="text-gray-400">即時識別「銀行轉帳、操作ATM、警察局」等高風險辭彙。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-500/10 p-3 rounded-lg"><i class="fas fa-fingerprint text-blue-400"></i></div>
+                            <div>
+                                <h4 class="text-white font-bold text-lg mb-1">行為 AI - 生物特徵識別</h4>
+                                <p class="text-gray-400">分析滑動速度與打字節奏偏差，判斷使用者是否處於焦慮或受脅迫狀態。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="glass-card p-4 rounded-3xl border border-white/20">
+                        <div class="p-8 bg-black/40 rounded-2xl relative overflow-hidden">
+                            <div class="scan-line"></div>
+                            <div class="text-center space-y-6">
+                                <div class="w-32 h-32 mx-auto rounded-full border-4 border-dashed border-neon-cyan flex items-center justify-center animate-spin-slow">
+                                    <i class="fas fa-brain text-4xl text-white"></i>
+                                </div>
+                                <div class="font-mono space-y-2">
+                                    <p class="text-neon-cyan">EDGE AI PROCESSING ACTIVE</p>
+                                    <p class="text-gray-500 text-xs">LOCAL DATA SECURED: NO CLOUD UPLOAD</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-6">
+                                    <div class="bg-white/5 p-3 rounded text-sm">眨眼率: 正常</div>
+                                    <div class="bg-white/5 p-3 rounded text-sm">光影同步: 警告</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 家庭聯防 -->
+    <section id="family" class="py-24 bg-gradient-to-b from-black to-[#0a0a0f]">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-12">首創家庭守護圈聯防機制</h2>
+            <div class="relative max-w-4xl mx-auto">
+                <!-- 聯防示意圖概念 -->
+                <div class="grid md:grid-cols-3 gap-8 items-center">
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl border-l-4 border-neon-cyan">
+                            <h4 class="text-white font-bold mb-2">長輩端</h4>
+                            <p class="text-sm text-gray-400">靜默運行，風險發生時發出顯眼語音警示。</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl border-l-4 border-neon-cyan">
+                            <h4 class="text-white font-bold mb-2">行為偏差</h4>
+                            <p class="text-sm text-gray-400">偵測焦慮情緒，自動鎖定關鍵支付介面。</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-center relative py-12">
+                        <div class="w-48 h-48 rounded-full border-2 border-neon-cyan flex items-center justify-center animate-pulse">
+                            <i class="fas fa-users text-6xl text-neon-cyan"></i>
+                        </div>
+                        <div class="absolute -z-10 w-full h-full bg-neon-cyan/5 blur-3xl"></div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-xl border-r-4 border-neon-purple text-right">
+                            <h4 class="text-white font-bold mb-2">守護者端 (子女)</h4>
+                            <p class="text-sm text-gray-400">即時推播，獲得詳細風險數據與建議行動。</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-xl border-r-4 border-neon-purple text-right">
+                            <h4 class="text-white font-bold mb-2">即時介入</h4>
+                            <p class="text-sm text-gray-400">在轉帳關鍵瞬間縮短救援路徑。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <p class="text-xl text-neon-cyan font-bold">有效解決 90% 民眾擔心親友受騙卻無法即時幫忙的焦慮</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 競爭優勢 -->
+    <section id="advantage" class="py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-white text-center mb-16">為什麼選擇 KinShield AI？</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-colors">
+                    <h3 class="text-neon-cyan font-bold mb-3">從個人到全家</h3>
+                    <p class="text-sm text-gray-400">不再是各自為戰，而是集體聯防，建構全方位安全網。</p>
+                </div>
+                <div class="p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-colors">
+                    <h3 class="text-neon-cyan font-bold mb-3">防範熟人詐騙</h3>
+                    <p class="text-sm text-gray-400">補上市場最大破口，能識破假冒親友的 Deepfake 影像。</p>
+                </div>
+                <div class="p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-colors">
+                    <h3 class="text-neon-cyan font-bold mb-3">隱私與資安</h3>
+                    <p class="text-sm text-gray-400">數據不外洩的 Edge AI 架構，所有分析均在本地完成。</p>
+                </div>
+                <div class="p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-colors">
+                    <h3 class="text-neon-cyan font-bold mb-3">主動攔阻</h3>
+                    <p class="text-sm text-gray-400">從事後補救徹底轉為「事前即時守護」，在危害發生前切斷風險。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <div class="w-6 h-6 border border-neon-cyan rounded-full"></div>
+                <span class="text-lg font-bold tracking-widest text-white">KINSHIELD AI</span>
+            </div>
+            <p class="text-gray-500 mb-8">讓 AI 成為最有溫度的防禦，守護家人的信任。</p>
+            <div class="text-sm text-gray-600">
+                &copy; 2024 KinShield AI 智禦未來 團隊. 指導老師：詹坤熾. 製作者：周梵菁 林宜芳.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 簡單的滾動動畫觀察器
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
